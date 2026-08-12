@@ -1,0 +1,49 @@
+import { useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Mission from './components/Mission';
+import Projects from './components/Projects';
+import Skills from './components/Skills';
+import NowPlaying from './components/NowPlaying';
+import Articles from './components/Articles';
+import Library from './components/Library';
+import Quote from './components/Quote';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import Career from './pages/Career';
+import './App.css';
+
+function Home() {
+  return (
+    <>
+      <Hero />
+      <Mission />
+      <Projects />
+      <Skills />
+      <NowPlaying />
+      <Articles />
+      <Library />
+      <Quote />
+      <Contact />
+    </>
+  );
+}
+
+function App() {
+  const [theme, setTheme] = useState('dark');
+  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+
+  return (
+    <div className="site" data-theme={theme}>
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/career" element={<Career />} />
+      </Routes>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
