@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import logisticsDashboard from '../assets/projects/logistics-dashboard.png';
 import coldChainDashboard from '../assets/projects/cold-chain-dashboard.png';
 
@@ -34,6 +35,9 @@ export default function Projects() {
           </div>
         ))}
       </div>
+      <Link to="/work" className="projects-more-link">
+        See more of my work →
+      </Link>
     </section>
   );
 }

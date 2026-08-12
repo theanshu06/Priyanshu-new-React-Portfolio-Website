@@ -12,6 +12,7 @@ import Quote from './components/Quote';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Career from './pages/Career';
+import Work from './pages/Work';
 import './App.css';
 
 function Home() {
@@ -40,6 +41,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/career" element={<Career />} />
+        <Route path="/work" element={<Work />} />
       </Routes>
       <Footer />
     </div>

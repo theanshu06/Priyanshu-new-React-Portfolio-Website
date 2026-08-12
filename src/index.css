@@ -394,6 +394,19 @@ section h2 { font-size: 1.6rem; margin-bottom: 24px; color: var(--heading); }
   .project-card { grid-template-columns: 1fr; }
 }
 
+.projects-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  color: var(--brand-red);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+.projects-more-link:hover { gap: 10px; color: var(--brand-red-dark); }
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -739,4 +752,44 @@ footer {
   .career-intro h1 { font-size: 2rem; }
   .career-timeline { padding-left: 24px; }
   .career-item-marker { left: -31px; }
+}
+
+.work-page { max-width: 1000px; padding-top: 64px; }
+.work-intro { margin-bottom: 40px; }
+.work-intro h1 {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-size: 2.6rem;
+  color: var(--heading);
+  margin-bottom: 12px;
+}
+.work-intro p { color: var(--text-muted); font-size: 1.05rem; max-width: 620px; }
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.work-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 28px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.work-card:hover { border-color: var(--brand-red); box-shadow: 0 12px 30px rgba(225,29,46,0.15); }
+.work-tag {
+  display: inline-block;
+  color: var(--brand-red);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+.work-card h3 { color: var(--heading); font-size: 1.25rem; margin-bottom: 10px; }
+.work-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+@media (max-width: 700px) {
+  .work-page { padding-top: 40px; }
+  .work-intro h1 { font-size: 2rem; }
+  .work-grid { grid-template-columns: 1fr; }
 }
