@@ -1,12 +1,21 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/logo.png';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
+
+const navItems = [
+  { key: 'home', id: 'home' },
+  { key: 'about', id: 'about' },
+  { key: 'projects', id: 'projects' },
+  { key: 'library', id: 'library' },
+  { key: 'contact', id: 'contact' },
+];
 
 export default function Navbar({ theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const { lang, setLang, t } = useLanguage();
   const isHome = pathname === '/';
-  const links = ['Home', 'About', 'Projects', 'Library', 'Contact'];
   const socials = [
     { label: 'in', href: 'https://www.linkedin.com/in/priyanshu-singh-365760223/' },
     { label: 'yt', href: 'https://www.youtube.com/@theanshu07/videos' },
@@ -31,7 +40,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           type="button"
           className={`nav-burger ${menuOpen ? 'open' : ''}`}
           onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
+          aria-label={t('nav.toggleMenu')}
           aria-expanded={menuOpen}
         >
           <span />
@@ -39,14 +48,14 @@ export default function Navbar({ theme, onToggleTheme }) {
           <span />
         </button>
         <nav className={`nav-links ${menuOpen ? 'open' : ''}`}>
-          {links.map((label, i) => (
+          {navItems.map((item, i) => (
             <a
-              key={label}
-              href={isHome ? `#${label.toLowerCase()}` : `/#${label.toLowerCase()}`}
+              key={item.id}
+              href={isHome ? `#${item.id}` : `/#${item.id}`}
               className={isHome && i === 0 ? 'active' : ''}
               onClick={() => setMenuOpen(false)}
             >
-              {label}
+              {t(`nav.${item.key}`)}
             </a>
           ))}
           <Link
@@ -54,7 +63,7 @@ export default function Navbar({ theme, onToggleTheme }) {
             className={!isHome ? 'active' : ''}
             onClick={() => setMenuOpen(false)}
           >
-            Career
+            {t('nav.career')}
           </Link>
           <div className="social-icons nav-links-socials">
             {socials.map((s) => (
@@ -71,11 +80,27 @@ export default function Navbar({ theme, onToggleTheme }) {
             </a>
           ))}
         </div>
+        <div className="lang-switch" role="group" aria-label={t('nav.language')}>
+          <button
+            type="button"
+            className={lang === 'en' ? 'active' : ''}
+            onClick={() => setLang('en')}
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            className={lang === 'hi' ? 'active' : ''}
+            onClick={() => setLang('hi')}
+          >
+            हि
+          </button>
+        </div>
         <button
           type="button"
           className="theme-toggle"
           onClick={onToggleTheme}
-          aria-label="Toggle day/night mode"
+          aria-label={t('nav.toggleTheme')}
         >
           {theme === 'dark' ? '☀' : '☽'}
         </button>

@@ -1,14 +1,12 @@
-const articles = [
-  'Family Business vs. Own Career — Part 1',
-  'Family Business vs. Own Career — Part 2',
-  'Finding Business Mentors — Part 1',
-  'Finding Business Mentors — Part 2',
-];
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 export default function Articles() {
+  const { t } = useLanguage();
+  const articles = t('articles.items');
+
   return (
     <section className="articles">
-      <h2>Articles</h2>
+      <h2>{t('articles.heading')}</h2>
       <div className="card-grid two-col">
         {articles.map((title) => (
           <div className="card" key={title}>

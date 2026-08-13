@@ -1,3 +1,5 @@
+import { useLanguage } from '../i18n/LanguageContext.jsx';
+
 const skills = [
   'Python',
   'SQL',
@@ -17,10 +19,12 @@ const skills = [
 ];
 
 export default function Skills() {
+  const { t } = useLanguage();
+
   return (
     <section id="skills" className="skills">
-      <h2>Skills</h2>
-      <p className="skills-intro">Tools and technologies I work with.</p>
+      <h2>{t('skills.heading')}</h2>
+      <p className="skills-intro">{t('skills.intro')}</p>
       <div className="skills-grid">
         {skills.map((skill) => (
           <span className="skill-badge" key={skill}>{skill}</span>
@@ -31,7 +35,7 @@ export default function Skills() {
         href="/Priyanshu_Singh_Resume.pdf"
         download="Priyanshu_Singh_Resume.pdf"
       >
-        Download Resume ↓
+        {t('skills.resumeBtn')}
       </a>
     </section>
   );

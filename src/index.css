@@ -167,11 +167,14 @@ h1, h2 { font-weight: 600; letter-spacing: -0.5px; }
   .brand-shapes { width: 48px; }
 }
 @media (max-width: 480px) {
-  .nav-inner { gap: 8px; padding: 12px 10px; }
-  .brand { gap: 8px; }
-  .wordmark { font-size: 1.15rem; }
-  .logo-badge { width: 38px; height: 38px; }
-  .brand-shapes { width: 32px; margin-left: 0; }
+  .nav-inner { gap: 6px; padding: 10px 8px; }
+  .brand { gap: 6px; }
+  .wordmark { font-size: 1rem; }
+  .logo-badge { width: 34px; height: 34px; }
+  .brand-shapes { display: none; }
+  .lang-switch { padding: 2px; }
+  .lang-switch button { padding: 3px 6px; font-size: 0.62rem; }
+  .theme-toggle, .nav-burger { width: 30px; height: 30px; }
 }
 .nav-links { display: flex; gap: 28px; align-items: center; }
 .nav-links a { position: relative; color: var(--nav-text); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.6s ease-in-out; }
@@ -220,6 +223,33 @@ h1, h2 { font-weight: 600; letter-spacing: -0.5px; }
   transition: border-color 0.2s ease, background 0.2s ease, color 0.3s ease;
 }
 .social-icons a:hover { border-color: var(--brand-red); background: rgba(225, 29, 46, 0.15); }
+.lang-switch {
+  display: flex;
+  border: 1px solid var(--nav-border-soft);
+  border-radius: 20px;
+  padding: 3px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.lang-switch button {
+  border: none;
+  background: transparent;
+  color: var(--nav-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: background 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+.lang-switch button:hover { opacity: 0.9; }
+.lang-switch button.active {
+  background: var(--brand-red);
+  color: #fff;
+  opacity: 1;
+}
 .theme-toggle {
   width: 34px; height: 34px;
   border-radius: 50%;
@@ -694,10 +724,10 @@ section h2 { font-size: 1.6rem; margin-bottom: 24px; color: var(--heading); }
 
 .contact { max-width: 100%; }
 .contact-grid {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 30% 70%;
+  grid-template-columns: 38% 62%;
   gap: 48px;
   align-items: stretch;
 }
@@ -758,6 +788,7 @@ section h2 { font-size: 1.6rem; margin-bottom: 24px; color: var(--heading); }
   border-radius: 16px;
   padding: 36px;
   box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  max-width: 640px;
 }
 .form-row { display: flex; gap: 16px; }
 .field { flex: 1; margin-bottom: 18px; }

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import dhandhaArt from '../assets/dhandha-nyoliwala.png';
 import yjhdPoster from '../assets/yeh-jawaani-hai-deewani.png';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 // Paste your Apps Script Web App URL here (see apps-script/README-live-widgets.md).
 const ENDPOINT = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
@@ -37,6 +38,7 @@ const fallbackListening = { track: 'Dhandha', artist: 'Nyoliwala', art: dhandhaA
 const fallbackWatching = { title: 'Yeh Jawaani Hai Deewani', year: '2013', art: yjhdPoster };
 
 export default function NowPlaying() {
+  const { t } = useLanguage();
   const nowPlaying = useLiveData('now_playing');
   const watching = useLiveData('watching');
 
@@ -44,12 +46,12 @@ export default function NowPlaying() {
 
   return (
     <section id="now" className="now-playing">
-      <h2>Right Now</h2>
-      <p className="now-playing-intro">What I'm currently listening to and watching.</p>
+      <h2>{t('nowPlaying.heading')}</h2>
+      <p className="now-playing-intro">{t('nowPlaying.intro')}</p>
 
       <div className="now-cards">
         <div className="now-card">
-          <span className="now-label">🎧 Listening</span>
+          <span className="now-label">{t('nowPlaying.listeningLabel')}</span>
           {notConfigured ? (
             <p className="now-track">
               <img src={fallbackListening.art} alt="" className="now-art" />
@@ -69,12 +71,12 @@ export default function NowPlaying() {
               </span>
             </a>
           ) : (
-            <p className="now-empty">Not listening to anything right now.</p>
+            <p className="now-empty">{t('nowPlaying.notListening')}</p>
           )}
         </div>
 
         <div className="now-card">
-          <span className="now-label">🎬 Watching</span>
+          <span className="now-label">{t('nowPlaying.watchingLabel')}</span>
           {notConfigured ? (
             <p className="now-track">
               <img src={fallbackWatching.art} alt="" className="now-art" />
@@ -91,7 +93,7 @@ export default function NowPlaying() {
               {watching.type === 'movie' ? watching.year : watching.episode}
             </p>
           ) : (
-            <p className="now-empty">Not watching anything right now.</p>
+            <p className="now-empty">{t('nowPlaying.notWatching')}</p>
           )}
         </div>
       </div>

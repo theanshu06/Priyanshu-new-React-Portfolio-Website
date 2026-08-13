@@ -12,6 +12,7 @@ import cantHurtMe from '../assets/books/cant-hurt-me.jpg';
 import ananda from '../assets/books/ananda-acharya-prashant.png';
 import samay from '../assets/books/samay-acharya-prashant.png';
 import discoveryOfIndia from '../assets/books/discovery-of-india.jpg';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 const books = [
   { title: 'Atomic Habits', author: 'James Clear', cover: atomicHabits },
@@ -31,11 +32,13 @@ const books = [
 ];
 
 export default function Library() {
+  const { t } = useLanguage();
+
   return (
     <section id="library" className="library">
       <div className="library-inner">
-        <h2>Priyanshu's Library</h2>
-        <p>Books I've read and would recommend.</p>
+        <h2>{t('library.heading')}</h2>
+        <p>{t('library.intro')}</p>
         <div className="book-grid">
           {books.map((book) => (
             <div className="book-card" key={book.title}>
