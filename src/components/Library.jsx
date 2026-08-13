@@ -12,6 +12,10 @@ import cantHurtMe from '../assets/books/cant-hurt-me.jpg';
 import ananda from '../assets/books/ananda-acharya-prashant.png';
 import samay from '../assets/books/samay-acharya-prashant.png';
 import discoveryOfIndia from '../assets/books/discovery-of-india.jpg';
+import psychologyOfMoney from '../assets/books/psychology-of-money.png';
+import sapiens from '../assets/books/sapiens.png';
+import everythingIsPsychology from '../assets/books/everything-is-psychology.png';
+import missileManOfIndia from '../assets/books/missile-man-of-india.png';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import TiltCard from './TiltCard.jsx';
 
@@ -30,6 +34,10 @@ const books = [
   { title: 'Ananda', author: 'Acharya Prashant', cover: ananda },
   { title: 'Samay', author: 'Acharya Prashant', cover: samay },
   { title: 'The Discovery of India', author: 'Jawaharlal Nehru', cover: discoveryOfIndia },
+  { title: 'The Psychology of Money', author: 'Morgan Housel', cover: psychologyOfMoney },
+  { title: 'Sapiens: A Brief History of Humankind', author: 'Yuval Noah Harari', cover: sapiens },
+  { title: 'Everything Is Psychology', author: 'Deep Trivedi', cover: everythingIsPsychology },
+  { title: 'The Missile Man of India', author: 'Dr. A.P.J. Abdul Kalam', cover: missileManOfIndia },
 ];
 
 export default function Library() {
