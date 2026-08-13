@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import dhandhaArt from '../assets/dhandha-nyoliwala.png';
+import yjhdPoster from '../assets/yeh-jawaani-hai-deewani.png';
 
 // Paste your Apps Script Web App URL here (see apps-script/README-live-widgets.md).
 const ENDPOINT = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
@@ -31,6 +33,9 @@ function useLiveData(action, intervalMs = 30000) {
   return data;
 }
 
+const fallbackListening = { track: 'Dhandha', artist: 'Nyoliwala', art: dhandhaArt };
+const fallbackWatching = { title: 'Yeh Jawaani Hai Deewani', year: '2013', art: yjhdPoster };
+
 export default function NowPlaying() {
   const nowPlaying = useLiveData('now_playing');
   const watching = useLiveData('watching');
@@ -46,7 +51,14 @@ export default function NowPlaying() {
         <div className="now-card">
           <span className="now-label">🎧 Listening</span>
           {notConfigured ? (
-            <p className="now-empty">Live widget not connected yet.</p>
+            <p className="now-track">
+              <img src={fallbackListening.art} alt="" className="now-art" />
+              <span>
+                <strong>{fallbackListening.track}</strong>
+                <br />
+                {fallbackListening.artist}
+              </span>
+            </p>
           ) : nowPlaying && nowPlaying.isPlaying ? (
             <a className="now-track" href={nowPlaying.url} target="_blank" rel="noopener noreferrer">
               {nowPlaying.albumArt && <img src={nowPlaying.albumArt} alt="" className="now-art" />}
@@ -64,7 +76,14 @@ export default function NowPlaying() {
         <div className="now-card">
           <span className="now-label">🎬 Watching</span>
           {notConfigured ? (
-            <p className="now-empty">Live widget not connected yet.</p>
+            <p className="now-track">
+              <img src={fallbackWatching.art} alt="" className="now-art" />
+              <span>
+                <strong>{fallbackWatching.title}</strong>
+                <br />
+                {fallbackWatching.year}
+              </span>
+            </p>
           ) : watching && watching.isWatching ? (
             <p className="now-track">
               <strong>{watching.title}</strong>

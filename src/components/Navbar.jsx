@@ -19,6 +19,13 @@ export default function Navbar({ theme, onToggleTheme }) {
         <Link to="/" className="brand">
           <img src={logo} alt="Priyanshu Singh logo" className="logo-badge" />
           <span className="wordmark">Priyanshu Singh</span>
+          <span className="brand-shapes" aria-hidden="true">
+            <span className="brand-shape brand-shape-circle" />
+            <span className="brand-shape brand-shape-triangle" />
+            <span className="brand-shape brand-shape-square" />
+            <span className="brand-shape brand-shape-diamond" />
+            <span className="brand-shape brand-shape-dot" />
+          </span>
         </Link>
         <button
           type="button"
@@ -63,15 +70,15 @@ export default function Navbar({ theme, onToggleTheme }) {
               {s.label}
             </a>
           ))}
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={onToggleTheme}
-            aria-label="Toggle day/night mode"
-          >
-            {theme === 'dark' ? '☀' : '☽'}
-          </button>
         </div>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={onToggleTheme}
+          aria-label="Toggle day/night mode"
+        >
+          {theme === 'dark' ? '☀' : '☽'}
+        </button>
       </div>
     </header>
   );
