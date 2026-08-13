@@ -9,8 +9,9 @@ export default function Articles() {
       <h2>{t('articles.heading')}</h2>
       <div className="card-grid two-col">
         {articles.map((title) => (
-          <div className="card" key={title}>
+          <div className="card card-soon" key={title}>
             <p>{title}</p>
+            <span className="card-soon-badge">{t('articles.comingSoon')}</span>
           </div>
         ))}
       </div>

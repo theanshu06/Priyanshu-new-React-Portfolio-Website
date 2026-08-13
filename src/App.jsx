@@ -11,6 +11,7 @@ import Library from './components/Library';
 import Quote from './components/Quote';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Reveal from './components/Reveal';
 import Career from './pages/Career';
 import Work from './pages/Work';
 import './App.css';
@@ -19,14 +20,14 @@ function Home() {
   return (
     <>
       <Hero />
-      <Mission />
-      <Projects />
-      <Skills />
-      <NowPlaying />
-      <Articles />
-      <Library />
-      <Quote />
-      <Contact />
+      <Reveal><Mission /></Reveal>
+      <Reveal><Projects /></Reveal>
+      <Reveal><Skills /></Reveal>
+      <Reveal><NowPlaying /></Reveal>
+      <Reveal><Articles /></Reveal>
+      <Reveal><Library /></Reveal>
+      <Reveal><Quote /></Reveal>
+      <Reveal><Contact /></Reveal>
     </>
   );
 }

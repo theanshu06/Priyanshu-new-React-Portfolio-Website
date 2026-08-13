@@ -73,6 +73,9 @@ export default function Quote() {
           />
         ))}
       </div>
+      <div className="quote-progress">
+        <div className="quote-progress-bar" key={index} />
+      </div>
     </section>
   );
 }

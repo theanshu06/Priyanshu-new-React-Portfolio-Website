@@ -13,6 +13,7 @@ import ananda from '../assets/books/ananda-acharya-prashant.png';
 import samay from '../assets/books/samay-acharya-prashant.png';
 import discoveryOfIndia from '../assets/books/discovery-of-india.jpg';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import TiltCard from './TiltCard.jsx';
 
 const books = [
   { title: 'Atomic Habits', author: 'James Clear', cover: atomicHabits },
@@ -42,13 +43,13 @@ export default function Library() {
         <div className="book-grid">
           {books.map((book) => (
             <div className="book-card" key={book.title}>
-              <div className="book-cover">
+              <TiltCard className="book-cover" maxTilt={10}>
                 {book.cover ? (
                   <img src={book.cover} alt={book.title} />
                 ) : (
                   <span className="book-cover-title">{book.title}</span>
                 )}
-              </div>
+              </TiltCard>
               <p className="book-title">{book.title}</p>
               {book.author && <p className="book-author">{book.author}</p>}
             </div>

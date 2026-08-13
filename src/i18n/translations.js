@@ -58,6 +58,7 @@ export const translations = {
     },
     articles: {
       heading: 'Articles',
+      comingSoon: 'Coming soon',
       items: [
         'Family Business vs. Own Career — Part 1',
         'Family Business vs. Own Career — Part 2',
@@ -250,6 +251,7 @@ export const translations = {
     },
     articles: {
       heading: 'लेख',
+      comingSoon: 'जल्द आ रहा है',
       items: [
         'पारिवारिक व्यवसाय बनाम अपना करियर — भाग 1',
         'पारिवारिक व्यवसाय बनाम अपना करियर — भाग 2',

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/logo.png';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import ScrollProgress from './ScrollProgress.jsx';
 
 const navItems = [
   { key: 'home', id: 'home' },
@@ -105,6 +106,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           {theme === 'dark' ? '☀' : '☽'}
         </button>
       </div>
+      <ScrollProgress />
     </header>
   );
 }
